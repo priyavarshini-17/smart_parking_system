@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Intelligent Parking System</title>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono for codes/passes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Theme Toggle Button -->
+    <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- App Container -->
+    <div id="app" class="app-container">
+
+        <!-- ================= AUTH VIEW ================= -->
+        <section id="view-auth" class="view-section active">
+            <div class="auth-split-container">
+
+                <!-- LEFT: Sign-In Form Panel -->
+                <div class="auth-left">
+                    <div class="auth-brand">
+                        <div class="logo-icon">
+                            <i data-lucide="parking-square"></i>
+                        </div>
+                        <h1>Smart<span>Park</span></h1>
+                        <p>Intelligent Space Management</p>
+                    </div>
+
+                    <div class="auth-card">
+                        <div class="auth-tabs">
+                            <button class="auth-tab-btn active" id="btn-tab-user" onclick="switchAuthTab('user')">
+                                <i data-lucide="user"></i> User Portal
+                            </button>
+                            <button class="auth-tab-btn" id="btn-tab-admin" onclick="switchAuthTab('admin')">
+                                <i data-lucide="shield-check"></i> Admin
+                            </button>
+                        </div>
+
+                        <div id="form-user-auth" class="auth-form-content active">
+                            <div class="auth-sub-toggle">
+                                <button class="sub-toggle-btn active" id="user-toggle-phone" onclick="switchUserLoginType('phone')">Mobile OTP</button>
+                                <button class="sub-toggle-btn" id="user-toggle-email" onclick="switchUserLoginType('email')">Email Access</button>
+                            </div>
+                            <div id="login-phone-fields" class="login-sub-form active">
+                                <div class="form-group">
+                                    <label for="user-phone">Mobile Number</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="phone"></i>
+                                        <input type="tel" id="user-phone" placeholder="Enter 10-digit mobile number" maxlength="10">
+                                    </div>
+                                </div>
+                                <div id="otp-container" class="form-group hide">
+                                    <label for="user-otp">Enter 4-Digit OTP</label>
+                                    <div class="otp-input-wrapper">
+                                        <input type="text" maxlength="1" class="otp-digit" id="otp-1">
+                                        <input type="text" maxlength="1" class="otp-digit" id="otp-2">
+                                        <input type="text" maxlength="1" class="otp-digit" id="otp-3">
+                                        <input type="text" maxlength="1" class="otp-digit" id="otp-4">
+                                    </div>
+                                    <span class="otp-timer-info">Resend OTP in <span id="otp-timer">30</span>s</span>
+                                </div>
+                                <button class="btn btn-primary btn-block" id="btn-phone-action" onclick="handlePhoneAuth()">
+                                    <span id="btn-phone-text">Request Security Code</span>
+                                    <i data-lucide="arrow-right"></i>
+                                </button>
+                            </div>
+                            <div id="login-email-fields" class="login-sub-form">
+                                <div class="form-group">
+                                    <label for="user-email">Email Address</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="mail"></i>
+                                        <input type="email" id="user-email" placeholder="you@domain.com">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-block" onclick="handleEmailUserAuth()">
+                                    <span>Sign In with Magic Link</span>
+                                    <i data-lucide="arrow-right"></i>
+                                </button>
+                            </div>
+                            <div class="auth-tip">
+                                <i data-lucide="info"></i>
+                                <span>Tip: Any 10-digit number. OTP is <strong>1234</strong>.</span>
+                            </div>
+                        </div>
+
+                        <div id="form-admin-auth" class="auth-form-content">
+                            <div class="form-group">
+                                <label for="admin-email">Admin Email</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" id="admin-email" placeholder="admin@parking.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-password">Password</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="admin-password" placeholder="••••••••">
+                                </div>
+                            </div>
+                            <button class="btn btn-accent btn-block" onclick="handleAdminAuth()">
+                                <span>Access Control Panel</span>
+                                <i data-lucide="lock"></i>
+                            </button>
+                            <div class="auth-tip">
+                                <i data-lucide="info"></i>
+                                <span>Demo: <strong>admin@parking.com</strong> / <strong>admin123</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Parking Hero Panel -->
+                <div class="auth-right">
+                    <div class="auth-hero-content">
+                        <div class="hero-parking-visual">
+                            <div class="hero-lot-row">
+                                <div class="hero-slot available"><i data-lucide="car"></i></div>
+                                <div class="hero-slot occupied"><i data-lucide="car"></i></div>
+                                <div class="hero-slot available"><i data-lucide="car"></i></div>
+                            </div>
+                            <div class="hero-aisle"><span>LANE A</span></div>
+                            <div class="hero-lot-row">
+                                <div class="hero-slot occupied"><i data-lucide="car"></i></div>
+                                <div class="hero-slot available"><i data-lucide="car"></i></div>
+                                <div class="hero-slot available"><i data-lucide="bike"></i></div>
+                            </div>
+                        </div>
+
+                        <h2>Welcome to <span>SmartPark</span></h2>
+                        <p>Your intelligent parking companion. Book, track and manage parking spaces in real time.</p>
+
+                        <div class="hero-features">
+                            <div class="hero-feature">
+                                <div class="hf-icon"><i data-lucide="zap"></i></div>
+                                <div class="hf-text">
+                                    <strong>Instant Booking</strong>
+                                    <span>Reserve in seconds</span>
+                                </div>
+                            </div>
+                            <div class="hero-feature">
+                                <div class="hf-icon"><i data-lucide="qr-code"></i></div>
+                                <div class="hf-text">
+                                    <strong>QR Gate Access</strong>
+                                    <span>Scan &amp; enter hassle-free</span>
+                                </div>
+                            </div>
+                            <div class="hero-feature">
+                                <div class="hf-icon"><i data-lucide="shield-check"></i></div>
+                                <div class="hf-text">
+                                    <strong>Secure &amp; Smart</strong>
+                                    <span>24/7 monitored spaces</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= USER VIEW ================= -->
+        <section id="view-user" class="view-section">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar glass">
+                    <div class="sidebar-brand">
+                        <i data-lucide="parking-square"></i>
+                        <h2>Smart<span>Park</span></h2>
+                    </div>
+                    <div class="user-profile-badge">
+                        <div class="avatar">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <span class="user-role">Resident Portal</span>
+                            <span class="user-id" id="user-display-phone">N/A</span>
+                        </div>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <button class="nav-item active" onclick="switchUserTab('book')">
+                            <i data-lucide="calendar-days"></i> Reserve Slot
+                        </button>
+                        <button class="nav-item" onclick="switchUserTab('passes')">
+                            <i data-lucide="qr-code"></i> My Parking Passes
+                        </button>
+                        <button class="nav-item" onclick="switchUserTab('support')">
+                            <i data-lucide="help-circle"></i> Support Desk
+                        </button>
+                        <button class="nav-item logout-btn" onclick="logout()">
+                            <i data-lucide="log-out"></i> End Session
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="main-content">
+                    <header class="main-header">
+                        <div>
+                            <h1 id="user-header-title">Reserve a Spot</h1>
+                            <p class="subtitle" id="user-header-subtitle">Select vehicle type, enter registration details, and select slot</p>
+                        </div>
+                        <div class="header-wallet glass">
+                            <i data-lucide="wifi"></i>
+                            <span>Gate System:</span>
+                            <strong style="color: var(--color-success);">ONLINE</strong>
+                        </div>
+                    </header>
+
+                    <!-- TAB: Reserve Slot -->
+                    <div id="user-tab-book" class="dashboard-tab active">
+                        <div class="booking-grid">
+                            <!-- Left Card: Inputs & Vehicle Type -->
+                            <div class="glass card booking-form-card">
+                                <h3><span class="step-num">1</span> Vehicle & Details</h3>
+                                <div class="form-group vehicle-select-group">
+                                    <label>Select Vehicle Type</label>
+                                    <div class="vehicle-options">
+                                        <label class="vehicle-card active" onclick="selectVehicleType('car')">
+                                            <input type="radio" name="vehicle-type" value="car" checked class="hide">
+                                            <i data-lucide="car"></i>
+                                            <span>Car</span>
+                                            <span class="rate-badge">₹50/hr</span>
+                                        </label>
+                                        <label class="vehicle-card" onclick="selectVehicleType('bike')">
+                                            <input type="radio" name="vehicle-type" value="bike" class="hide">
+                                            <i data-lucide="bike"></i>
+                                            <span>Bike</span>
+                                            <span class="rate-badge">₹30/hr</span>
+                                        </label>
+                                        <label class="vehicle-card" onclick="selectVehicleType('auto')">
+                                            <input type="radio" name="vehicle-type" value="auto" class="hide">
+                                            <i data-lucide="car-front"></i>
+                                            <span>Auto</span>
+                                            <span class="rate-badge">₹35/hr</span>
+                                        </label>
+                                        <label class="vehicle-card" onclick="selectVehicleType('heavy')">
+                                            <input type="radio" name="vehicle-type" value="heavy" class="hide">
+                                            <i data-lucide="truck"></i>
+                                            <span>Heavy Vehicle</span>
+                                            <span class="rate-badge">₹70/hr</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="vehicle-no">Vehicle Registration Number</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="credit-card"></i>
+                                        <input type="text" id="vehicle-no" placeholder="e.g. MH 12 AB 1234" oninput="this.value = this.value.toUpperCase()">
+                                    </div>
+                                    <span class="field-error-msg hide" id="vehicle-no-error">Please enter vehicle plate number</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="booking-checkin">Check-in Date & Time</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="calendar"></i>
+                                        <input type="datetime-local" id="booking-checkin" class="form-control" onchange="calculateBookingCost()">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="booking-duration">Estimated Duration</label>
+                                    <select id="booking-duration" class="form-control" onchange="calculateBookingCost()">
+                                        <option value="1">1 Hour</option>
+                                        <option value="2">2 Hours</option>
+                                        <option value="4">4 Hours</option>
+                                        <option value="8">8 Hours</option>
+                                        <option value="12">12 Hours</option>
+                                        <option value="24">24 Hours (Full Day)</option>
+                                    </select>
+                                </div>
+
+                                <div class="pricing-summary glass">
+                                    <div class="price-row">
+                                        <span>Hourly Rate:</span>
+                                        <span id="summary-rate">₹50.00</span>
+                                    </div>
+                                    <div class="price-row">
+                                        <span>Duration:</span>
+                                        <span id="summary-duration">1 Hour</span>
+                                    </div>
+                                    <div class="price-row">
+                                        <span>Check-in:</span>
+                                        <span style="font-size:0.78rem; font-weight:600; text-align:right;">
+                                            <span id="summary-checkin-date" style="color:var(--primary-hover); display:block;">N/A</span>
+                                            <span id="summary-checkin-time" style="color:var(--color-text-muted); font-size:0.7rem; display:block;">N/A</span>
+                                        </span>
+                                    </div>
+                                    <div class="price-row">
+                                        <span>Check-out:</span>
+                                        <span style="font-size:0.78rem; font-weight:600; text-align:right;">
+                                            <span id="summary-checkout-date" style="color:var(--primary-hover); display:block;">N/A</span>
+                                            <span id="summary-checkout-time" style="color:var(--color-text-muted); font-size:0.7rem; display:block;">N/A</span>
+                                        </span>
+                                    </div>
+                                    <hr class="divider">
+                                    <div class="price-row total">
+                                        <span>Estimated Total:</span>
+                                        <span id="summary-total">₹50.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Card: Slot Selection Grid -->
+                            <div class="glass card slot-selection-card">
+                                <div class="slot-selection-header">
+                                    <h3><span class="step-num">2</span> Select Parking Spot</h3>
+                                    <!-- Floor Selector Toggle -->
+                                    <div class="floor-selector">
+                                        <button class="floor-btn active" onclick="changeBookingFloor('A')">Floor A (Cars)</button>
+                                        <button class="floor-btn" onclick="changeBookingFloor('B')">Floor B (Bikes)</button>
+                                        <button class="floor-btn" onclick="changeBookingFloor('C')">Floor C (Autos)</button>
+                                        <button class="floor-btn" onclick="changeBookingFloor('D')">Floor D (Heavy)</button>
+                                    </div>
+                                </div>
+
+                                <div class="slot-legend">
+                                    <span class="legend-item"><span class="legend-dot available"></span> Available</span>
+                                    <span class="legend-item"><span class="legend-dot occupied"></span> Occupied</span>
+                                    <span class="legend-item"><span class="legend-dot selected"></span> Selected</span>
+                                </div>
+
+                                <!-- Dynamic Grid Container -->
+                                <div class="parking-grid-wrapper" id="parking-slots-grid">
+                                    <!-- Populated by Javascript -->
+                                </div>
+
+                                <div class="booking-action-bar">
+                                    <div class="selected-slot-feedback">
+                                        <span>Selected Slot:</span>
+                                        <strong id="display-selected-slot">None</strong>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-submit-booking" onclick="submitBooking()" disabled>
+                                        <i data-lucide="check-circle-2"></i> Confirm Booking
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: My Passes -->
+                    <div id="user-tab-passes" class="dashboard-tab">
+                        <div class="passes-view-layout">
+                            <!-- Left: List of Passes -->
+                            <div class="glass card passes-list-card">
+                                <h3>Booking History</h3>
+                                <div class="passes-list" id="passes-container">
+                                    <!-- Dynamic list of passes -->
+                                </div>
+                            </div>
+
+                            <!-- Right: Expanded Pass Ticket View -->
+                            <div class="pass-detail-view" id="pass-detail-placeholder">
+                                <div class="glass card empty-state">
+                                    <i data-lucide="qr-code"></i>
+                                    <h4>No Pass Selected</h4>
+                                    <p>Select a booking from the list to view and download your active QR entry pass.</p>
+                                </div>
+                            </div>
+
+                            <!-- Real Ticket Card (Hidden by default, displayed via JavaScript selection) -->
+                            <div class="pass-detail-view hide" id="pass-detail-active">
+                                <div class="parking-ticket glass" id="parking-ticket-content">
+                                    <div class="ticket-header">
+                                        <div class="ticket-logo">
+                                            <i data-lucide="parking-square"></i>
+                                            <span>SmartPark Entry Pass</span>
+                                        </div>
+                                        <div class="ticket-status active-badge" id="ticket-badge">ACTIVE</div>
+                                    </div>
+
+                                    <div class="ticket-body">
+                                        <div class="ticket-qr-container">
+                                            <img id="ticket-qr-image" src="" alt="Pass QR Code">
+                                            <span class="qr-code-caption">Scan at gate scanner for entry/exit</span>
+                                        </div>
+
+                                        <div class="ticket-details">
+                                            <div class="detail-col">
+                                                <span class="label">VEHICLE PLATE</span>
+                                                <span class="val" id="ticket-val-vehicle">N/A</span>
+                                            </div>
+                                            <div class="detail-col">
+                                                <span class="label">PARKING SPOT</span>
+                                                <span class="val accent" id="ticket-val-slot">N/A</span>
+                                            </div>
+                                            <div class="detail-col">
+                                                <span class="label">CHECK-IN</span>
+                                                <span class="val" id="ticket-val-checkin-date">N/A</span>
+                                                <span class="val" id="ticket-val-checkin-time" style="font-size:0.7rem; color:var(--color-text-muted);">N/A</span>
+                                            </div>
+                                            <div class="detail-col">
+                                                <span class="label">CHECK-OUT</span>
+                                                <span class="val" id="ticket-val-checkout-date">N/A</span>
+                                                <span class="val" id="ticket-val-checkout-time" style="font-size:0.7rem; color:var(--color-text-muted);">N/A</span>
+                                            </div>
+                                            <div class="detail-col">
+                                                <span class="label">VEHICLE TYPE</span>
+                                                <span class="val" id="ticket-val-type">N/A</span>
+                                            </div>
+                                            <div class="detail-col">
+                                                <span class="label">TOTAL CHARGES</span>
+                                                <span class="val" id="ticket-val-cost">N/A</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="ticket-footer">
+                                        <div class="barcode">||||| | ||||| | ||| |||| | | ||| | ||| |</div>
+                                        <button class="btn btn-secondary btn-block" onclick="printTicket()">
+                                            <i data-lucide="printer"></i> Print / Save Pass
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Support Desk -->
+                    <div id="user-tab-support" class="dashboard-tab">
+                        <div class="support-layout">
+                            <!-- Left: Create Ticket Form -->
+                            <div class="glass card support-form-card">
+                                <h3>File a Support Request</h3>
+                                <div class="form-group">
+                                    <label for="ticket-category">Category</label>
+                                    <select id="ticket-category" class="form-control">
+                                        <option value="Billing & Charges">Billing & Payments</option>
+                                        <option value="Access Gate / QR Code">Access Gate / QR Code</option>
+                                        <option value="Slot Occupied/Blocked">Blocked / Occupied Spot</option>
+                                        <option value="Other App Issues">Other App Issues</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ticket-title">Issue Summary</label>
+                                    <input type="text" id="ticket-title" placeholder="Briefly describe the problem" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ticket-description">Detailed Description</label>
+                                    <textarea id="ticket-description" placeholder="Include any vehicle details or slot numbers..." rows="5" class="form-control"></textarea>
+                                </div>
+                                <button class="btn btn-primary btn-block" onclick="submitSupportTicket()">
+                                    <i data-lucide="send"></i> Submit Ticket
+                                </button>
+                            </div>
+
+                            <!-- Right: Existing Tickets list and messaging -->
+                            <div class="glass card support-history-card">
+                                <h3>Your Support Tickets</h3>
+                                <div class="ticket-history-list" id="user-tickets-container">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN VIEW ================= -->
+        <section id="view-admin" class="view-section">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar admin-sidebar glass">
+                    <div class="sidebar-brand">
+                        <i data-lucide="shield-check"></i>
+                        <h2>Admin<span>Panel</span></h2>
+                    </div>
+                    <div class="user-profile-badge">
+                        <div class="avatar admin-avatar">
+                            <i data-lucide="user-cog"></i>
+                        </div>
+                        <div class="profile-info">
+                            <span class="user-role">System Administrator</span>
+                            <span class="user-id">admin@parking.com</span>
+                        </div>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <button class="nav-item active" onclick="switchAdminTab('overview')">
+                            <i data-lucide="line-chart"></i> Operations Overview
+                        </button>
+                        <button class="nav-item" onclick="switchAdminTab('bookings')">
+                            <i data-lucide="clipboard-list"></i> Booking Logs
+                        </button>
+                        <button class="nav-item" onclick="switchAdminTab('counter')">
+                            <i data-lucide="plus-circle"></i> On-Spot Booking
+                        </button>
+                        <button class="nav-item" onclick="switchAdminTab('scanner')">
+                            <i data-lucide="qr-code"></i> Gate QR Scanner
+                        </button>
+                        <button class="nav-item" onclick="switchAdminTab('support')">
+                            <i data-lucide="messages-square"></i> Help Desk Tickets <span class="badge" id="admin-badge-tickets">0</span>
+                        </button>
+                        <button class="nav-item" onclick="switchAdminTab('settings')">
+                            <i data-lucide="sliders-horizontal"></i> System Rates
+                        </button>
+                        <button class="nav-item logout-btn" onclick="logout()">
+                            <i data-lucide="log-out"></i> Sign Out
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="main-content">
+                    <header class="main-header">
+                        <div>
+                            <h1 id="admin-header-title">Operations Console</h1>
+                            <p class="subtitle" id="admin-header-subtitle">Real-time status monitoring, revenue reporting, and spot diagnostics</p>
+                        </div>
+                    </header>
+
+                    <!-- TAB: Operations Overview -->
+                    <div id="admin-tab-overview" class="dashboard-tab active">
+                        <!-- KPI Card Row -->
+                        <div class="kpi-row">
+                            <div class="glass kpi-card">
+                                <div class="kpi-icon color-indigo">
+                                    <i data-lucide="indian-rupee"></i>
+                                </div>
+                                <div class="kpi-info">
+                                    <span class="kpi-label">Total Revenue</span>
+                                    <h3 class="kpi-value" id="kpi-revenue">₹0.00</h3>
+                                    <span class="kpi-meta">+12.4% from yesterday</span>
+                                </div>
+                            </div>
+                            <div class="glass kpi-card">
+                                <div class="kpi-icon color-emerald">
+                                    <i data-lucide="percent"></i>
+                                </div>
+                                <div class="kpi-info">
+                                    <span class="kpi-label">Occupancy Rate</span>
+                                    <h3 class="kpi-value" id="kpi-occupancy">0%</h3>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="kpi-occupancy-progress" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass kpi-card">
+                                <div class="kpi-icon color-amber">
+                                    <i data-lucide="calendar-check"></i>
+                                </div>
+                                <div class="kpi-info">
+                                    <span class="kpi-label">Active Bookings</span>
+                                    <h3 class="kpi-value" id="kpi-active-bookings">0</h3>
+                                    <span class="kpi-meta" id="kpi-total-spots">Out of 36 spots</span>
+                                </div>
+                            </div>
+                            <div class="glass kpi-card">
+                                <div class="kpi-icon color-rose">
+                                    <i data-lucide="message-square-warning"></i>
+                                </div>
+                                <div class="kpi-info">
+                                    <span class="kpi-label">Open Tickets</span>
+                                    <h3 class="kpi-value" id="kpi-open-tickets">0</h3>
+                                    <span class="kpi-meta">Requires attention</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Slot Diagnostics Map -->
+                        <div class="glass card admin-slots-card">
+                            <div class="card-header-actions">
+                                <h3>Interactive Slots Grid</h3>
+                                <div class="floor-selector">
+                                    <button class="floor-btn active" id="admin-floor-btn-A" onclick="changeAdminFloor('A')">Floor A (Cars)</button>
+                                    <button class="floor-btn" id="admin-floor-btn-B" onclick="changeAdminFloor('B')">Floor B (Bikes)</button>
+                                    <button class="floor-btn" id="admin-floor-btn-C" onclick="changeAdminFloor('C')">Floor C (Autos)</button>
+                                    <button class="floor-btn" id="admin-floor-btn-D" onclick="changeAdminFloor('D')">Floor D (Heavy)</button>
+                                </div>
+                            </div>
+                            
+                            <div class="admin-slots-split-layout">
+                                <!-- Grid Map -->
+                                <div class="admin-grid-container">
+                                    <div class="parking-grid-wrapper" id="admin-slots-grid">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+
+                                <!-- Slot Detail Diagnostic Sidebar -->
+                                <div class="slot-diagnostic-sidebar glass" id="admin-diagnostic-panel">
+                                    <div class="empty-state">
+                                        <i data-lucide="info"></i>
+                                        <h4>Spot Details</h4>
+                                        <p>Click any slot in the grid to inspect details, view active occupier info, or toggle maintenance block.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Booking Logs -->
+                    <div id="admin-tab-bookings" class="dashboard-tab">
+                        <div class="glass card table-card">
+                            <div class="table-card-header">
+                                <h3>Active and Historical Booking Logs</h3>
+                                <div class="filter-bar">
+                                    <div class="input-with-icon search-input">
+                                        <i data-lucide="search"></i>
+                                        <input type="text" id="admin-booking-search" placeholder="Search vehicle, slot, or user..." oninput="renderBookingLogsTable()">
+                                    </div>
+                                    <select id="admin-booking-filter-type" class="form-control" onchange="renderBookingLogsTable()">
+                                        <option value="all">All Vehicles</option>
+                                        <option value="car">Cars Only</option>
+                                        <option value="bike">Bikes Only</option>
+                                        <option value="auto">Autos Only</option>
+                                    </select>
+                                    <select id="admin-booking-filter-status" class="form-control" onchange="renderBookingLogsTable()">
+                                        <option value="all">All Statuses</option>
+                                        <option value="active">Active Only</option>
+                                        <option value="completed">Completed Only</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Booking ID</th>
+                                            <th>User Info</th>
+                                            <th>Slot</th>
+                                            <th>Vehicle Type</th>
+                                            <th>Vehicle No</th>
+                                            <th>Start Time</th>
+                                            <th>Duration</th>
+                                            <th>Cost</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-bookings-table-body">
+                                        <!-- Table Rows dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Support Tickets -->
+                    <div id="admin-tab-support" class="dashboard-tab">
+                        <div class="support-layout">
+                            <!-- Left Sidebar: Ticket List -->
+                            <div class="glass card admin-tickets-card">
+                                <h3>Support Requests Inbox</h3>
+                                <div class="ticket-history-list" id="admin-tickets-list">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Right Chat Panel -->
+                            <div class="glass card admin-chat-card" id="admin-ticket-chat-placeholder">
+                                <div class="empty-state">
+                                    <i data-lucide="messages-square"></i>
+                                    <h4>No Ticket Selected</h4>
+                                    <p>Select a help request from the inbox to open communications and send a resolution reply.</p>
+                                </div>
+                            </div>
+
+                            <div class="glass card admin-chat-card hide" id="admin-ticket-chat-active">
+                                <div class="chat-header">
+                                    <div>
+                                        <h4 id="admin-chat-title">Ticket Title</h4>
+                                        <span class="chat-meta" id="admin-chat-subtitle">Category: Billing</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm" id="btn-admin-resolve-ticket" onclick="resolveTicketAdmin()">
+                                        <i data-lucide="check-circle-2"></i> Resolve Ticket
+                                    </button>
+                                </div>
+
+                                <div class="chat-messages" id="admin-chat-messages-container">
+                                    <!-- Simulated messages -->
+                                </div>
+
+                                <div class="chat-input-bar">
+                                    <input type="text" id="admin-chat-input" placeholder="Type resolution message here..." onkeypress="handleAdminChatKeypress(event)">
+                                    <button class="btn btn-accent" onclick="sendAdminChatReply()">
+                                        <i data-lucide="send"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Admin On-Spot Booking -->
+                    <div id="admin-tab-counter" class="dashboard-tab">
+                        <div class="booking-grid">
+                            <!-- Left: Booking Form -->
+                            <div class="glass card booking-form-card">
+                                <h3><i data-lucide="plus-circle" style="color:var(--primary-hover); vertical-align:middle; margin-right:0.5rem; width:22px; height:22px;"></i> Create On-Spot Pass</h3>
+                                <p class="card-subtitle" style="margin-bottom:1.5rem;">Issue a printed entry pass directly for drive-in customers.</p>
+                                
+                                <div class="form-group">
+                                    <label for="admin-book-vehicle-type">Vehicle Type</label>
+                                    <select id="admin-book-vehicle-type" class="form-control" onchange="calculateAdminBookingCost()">
+                                        <option value="car">Car (₹50/hr)</option>
+                                        <option value="bike">Bike (₹30/hr)</option>
+                                        <option value="auto">Auto (₹35/hr)</option>
+                                        <option value="heavy">Heavy Vehicle (₹70/hr)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="admin-book-vehicle-no">Vehicle Registration Number</label>
+                                    <input type="text" id="admin-book-vehicle-no" placeholder="e.g. MH 12 AB 1234" class="form-control" oninput="this.value = this.value.toUpperCase()">
+                                    <span class="field-error-msg hide" id="admin-book-vehicle-no-error">Please enter vehicle plate number</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="admin-book-checkin">Check-in Date & Time</label>
+                                    <input type="datetime-local" id="admin-book-checkin" class="form-control" onchange="calculateAdminBookingCost()">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="admin-book-duration">Duration (Hours)</label>
+                                    <select id="admin-book-duration" class="form-control" onchange="calculateAdminBookingCost()">
+                                        <option value="1">1 Hour</option>
+                                        <option value="2">2 Hours</option>
+                                        <option value="4">4 Hours</option>
+                                        <option value="8">8 Hours</option>
+                                        <option value="12">12 Hours</option>
+                                        <option value="24">24 Hours</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="pricing-summary glass">
+                                    <div class="price-row">
+                                        <span>Hourly Rate:</span>
+                                        <span id="admin-summary-rate">₹50.00</span>
+                                    </div>
+                                    <div class="price-row">
+                                        <span>Check-in:</span>
+                                        <span id="admin-summary-checkin" style="font-size:0.75rem; color:var(--primary-hover);">N/A</span>
+                                    </div>
+                                    <div class="price-row">
+                                        <span>Check-out:</span>
+                                        <span id="admin-summary-checkout" style="font-size:0.75rem; color:var(--primary-hover);">N/A</span>
+                                    </div>
+                                    <hr class="divider">
+                                    <div class="price-row total">
+                                        <span>Amount Charged:</span>
+                                        <span id="admin-summary-total">₹50.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Slot Selector Grid -->
+                            <div class="glass card slot-selection-card">
+                                <div class="slot-selection-header">
+                                    <h3>Select Parking Spot</h3>
+                                    <div class="floor-selector">
+                                        <button class="floor-btn admin-floor-btn active" onclick="changeAdminBookingFloor('A')">Floor A</button>
+                                        <button class="floor-btn admin-floor-btn" onclick="changeAdminBookingFloor('B')">Floor B</button>
+                                        <button class="floor-btn admin-floor-btn" onclick="changeAdminBookingFloor('C')">Floor C</button>
+                                        <button class="floor-btn admin-floor-btn" onclick="changeAdminBookingFloor('D')">Floor D</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="slot-legend" style="margin-bottom:1.5rem;">
+                                    <span class="legend-item"><span class="legend-dot available"></span> Available</span>
+                                    <span class="legend-item"><span class="legend-dot reserved"></span> Reserved</span>
+                                    <span class="legend-item"><span class="legend-dot occupied"></span> Occupied</span>
+                                    <span class="legend-item"><span class="legend-dot selected"></span> Selected</span>
+                                </div>
+                                
+                                <div class="parking-grid-wrapper" id="admin-booking-slots-grid">
+                                    <!-- Populated by JS -->
+                                </div>
+                                
+                                <div class="booking-action-bar">
+                                    <div class="selected-slot-feedback">
+                                        <span>Selected Slot:</span>
+                                        <strong id="admin-display-selected-slot">None</strong>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-admin-submit-booking" onclick="submitAdminBooking()" disabled>
+                                        <i data-lucide="printer"></i> Issue Ticket & Print Pass
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Admin QR Scanner Gate -->
+                    <div id="admin-tab-scanner" class="dashboard-tab">
+                        <div class="booking-grid" style="grid-template-columns: 1.2fr 1fr; gap: 2rem;">
+                            <!-- Left: Simulated Scanner Viewport -->
+                            <div class="glass card scanner-card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2.5rem 1.5rem;">
+                                <h3><i data-lucide="qr-code" style="color:var(--primary-hover); vertical-align:middle; margin-right:0.5rem; width:22px; height:22px;"></i> Gate QR Scanner Feed</h3>
+                                <p class="card-subtitle" style="margin-bottom: 1.5rem;">Simulate camera scanning or lookup user ticket entry passes.</p>
+                                
+                                <!-- Scanner Viewfinder Box -->
+                                <div class="scanner-viewfinder" style="margin: 1rem 0;">
+                                    <div class="scanner-laser"></div>
+                                    <div class="scanner-inside" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                                        <i data-lucide="camera" style="width: 48px; height: 48px; color: rgba(255,255,255,0.15);"></i>
+                                        <span style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem; display: block;">Simulating Camera Stream...</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group" style="width: 100%; margin-top: 1.5rem; text-align: left;">
+                                    <label for="scanner-ticket-id">Manual Ticket ID Entry</label>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <input type="text" id="scanner-ticket-id" placeholder="e.g. BK-123456" class="form-control" style="margin:0;">
+                                        <button class="btn btn-primary" onclick="verifyScannedTicketId()">Lookup</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Verification Details & Action -->
+                            <div class="glass card gate-control-card">
+                                <h3>Gate Controller & Verification</h3>
+                                <p class="card-subtitle" style="margin-bottom: 1.5rem;">Gate barrier authorization console.</p>
+                                
+                                <!-- Dropdown of Pending Entry bookings (for demo shortcut) -->
+                                <div class="form-group">
+                                    <label for="demo-active-reservations">Demo Shortcut: Select Active Reserve</label>
+                                    <select id="demo-active-reservations" class="form-control" onchange="simulateQrCodeScan(this.value)">
+                                        <option value="">-- Select booking to simulate scan --</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Verification Display Box -->
+                                <div id="gate-verification-result" class="glass" style="padding: 1.25rem; border-radius: var(--radius-md); background: rgba(0,0,0,0.15); border: 1px solid var(--border-glass); margin-bottom: 1.5rem;">
+                                    <div class="empty-state" style="padding: 1rem 0; text-align: center;">
+                                        <i data-lucide="shield-alert" style="color: var(--color-warning); margin: 0 auto 0.5rem; display: block;"></i>
+                                        <p style="font-size: 0.8rem; color: var(--color-text-muted);">Waiting for ticket pass scan...</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Gate Entry Trigger Button -->
+                                <div id="gate-action-container" class="hide">
+                                    <button class="btn btn-success btn-block btn-lg" id="btn-approve-gate-entry" onclick="approveGateEntry()" style="height: 52px; font-weight: 700;">
+                                        <i data-lucide="unlock"></i> Approve Entry & Open Gate
+                                    </button>
+                                </div>
+                                
+                                <!-- Gate Open animation container -->
+                                <div id="gate-barrier-animation" class="hide" style="text-align: center; padding: 1.5rem 0;">
+                                    <div class="barrier-gate-visual">
+                                        <div class="barrier-arm"></div>
+                                        <div class="barrier-pillar"></div>
+                                    </div>
+                                    <strong style="color: var(--color-success); font-size: 0.95rem; margin-top: 1rem; display: block; animation: pulse 1s infinite;">GATE BARRIER OPENING...</strong>
+                                    <span style="font-size: 0.75rem; color: var(--color-text-muted);">Barrier resets automatically in 4s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: System Rates & Management -->
+                    <div id="admin-tab-settings" class="dashboard-tab">
+                        <div class="settings-grid">
+                            <!-- Rate Adjustments -->
+                            <div class="glass card settings-form-card">
+                                <h3>System Hourly Pricing Rates</h3>
+                                <p class="card-subtitle">Adjust basic tariff structures. Updates will apply immediately to new bookings.</p>
+                                
+                                <div class="form-group">
+                                    <label for="rate-car">Car Rate (₹ / hour)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="indian-rupee"></i>
+                                        <input type="number" step="1" id="rate-car" class="form-control" value="50">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rate-bike">Bike Rate (₹ / hour)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="indian-rupee"></i>
+                                        <input type="number" step="1" id="rate-bike" class="form-control" value="30">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rate-auto">Auto Rate (₹ / hour)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="indian-rupee"></i>
+                                        <input type="number" step="1" id="rate-auto" class="form-control" value="35">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rate-heavy">Heavy Vehicle Rate (₹ / hour)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="indian-rupee"></i>
+                                        <input type="number" step="1" id="rate-heavy" class="form-control" value="70">
+                                    </div>
+                                </div>
+                                <button class="btn btn-accent btn-block" onclick="updateHourlyRates()">
+                                    <i data-lucide="save"></i> Save Pricing Adjustments
+                                </button>
+                            </div>
+
+                            <!-- Simulator Controls -->
+                            <div class="glass card settings-form-card">
+                                <h3>Simulator & Test Controls</h3>
+                                <p class="card-subtitle">Manually trigger state alterations or populate random occupants for testing.</p>
+
+                                <div class="settings-action-row">
+                                    <button class="btn btn-primary btn-block" onclick="triggerRandomSimulatedOccupancy()">
+                                        <i data-lucide="refresh-cw"></i> Populate Random Slots (Simulate Traffic)
+                                    </button>
+                                </div>
+                                <div class="settings-action-row mt-3">
+                                    <button class="btn btn-secondary btn-block" onclick="clearAllBookingsAndReset()">
+                                        <i data-lucide="trash-2"></i> Wipe Database & Reset to Default
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ================= PAYMENT GATEWAY MODAL ================= -->
+    <div id="payment-modal" class="payment-modal-overlay hide">
+        <div class="payment-modal-card glass">
+            <div class="payment-modal-header">
+                <div class="payment-merchant">
+                    <i data-lucide="shield-check" class="secure-icon"></i>
+                    <div>
+                        <h4>SmartPark Pay Gate</h4>
+                        <span>100% Secured Reservation Payment</span>
+                    </div>
+                </div>
+                <button class="btn-close-modal" onclick="closePaymentModal()">&times;</button>
+            </div>
+
+            <div class="payment-modal-body">
+                <!-- Order Summary -->
+                <div class="order-summary-box">
+                    <span class="summary-title">Order Summary</span>
+                    <div class="summary-details">
+                        <span id="pay-detail-slot">Slot: A-5</span>
+                        <span id="pay-detail-vehicle">Plate: MH 12 AB 1234</span>
+                    </div>
+                    <div class="summary-amount">
+                        <span>Amount Payable:</span>
+                        <strong id="pay-detail-amount">₹50.00</strong>
+                    </div>
+                </div>
+
+                <!-- Payment Methods Selector -->
+                <div class="payment-methods-toggle" style="grid-template-columns: 1fr 1fr;">
+                    <button class="pay-method-btn active" id="pay-method-card" onclick="selectPaymentMethod('card')">
+                        <i data-lucide="credit-card"></i> Card / Debit / Credit
+                    </button>
+                    <button class="pay-method-btn" id="pay-method-upi" onclick="selectPaymentMethod('upi')">
+                        <i data-lucide="smartphone"></i> UPI / QR Code
+                    </button>
+                </div>
+
+                <!-- Card Tab (Default Active) -->
+                <div id="pay-content-card" class="pay-method-content active">
+                    <div class="form-group">
+                        <label for="pay-card-number">Card Number</label>
+                        <input type="text" id="pay-card-number" placeholder="4111 2222 3333 4444" maxlength="19" class="form-control">
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="pay-card-expiry">Expiry Date</label>
+                            <input type="text" id="pay-card-expiry" placeholder="MM/YY" maxlength="5" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="pay-card-cvv">CVV</label>
+                            <input type="password" id="pay-card-cvv" placeholder="•••" maxlength="3" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI Tab -->
+                <div id="pay-content-upi" class="pay-method-content">
+                    <div class="form-group">
+                        <label for="pay-upi-id">Virtual Payment Address (VPA)</label>
+                        <input type="text" id="pay-upi-id" placeholder="username@upi" class="form-control">
+                    </div>
+                    <div class="upi-or-divider"><span>OR SCAN MOCK QR</span></div>
+                    <div class="upi-qr-mock">
+                        <div class="upi-qr-box">
+                            <i data-lucide="qr-code"></i>
+                        </div>
+                        <span>Scan with GPay, PhonePe, or Paytm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-modal-footer">
+                <button class="btn btn-primary btn-block" id="btn-pay-authorize" onclick="processPayment()">
+                    <i data-lucide="lock"></i> Pay Securely <span id="btn-pay-amount">₹50.00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TRANSACTION PROCESSING MODAL ================= -->
+    <div id="processing-modal" class="payment-modal-overlay hide">
+        <div class="processing-modal-card glass">
+            <!-- Spinner State -->
+            <div id="processing-spinner" class="processing-spinner-container">
+                <div class="spinner-ring"></div>
+                <h4>Authorizing Transaction...</h4>
+                <p>Establishing secure connection with banking node. Please do not refresh.</p>
+            </div>
+            
+            <!-- Success State -->
+            <div id="processing-success" class="processing-success-container hide">
+                <div class="success-checkmark">
+                    <div class="checkmark-circle"></div>
+                    <div class="checkmark-stem"></div>
+                    <div class="checkmark-kick"></div>
+                </div>
+                <h4>Payment Successful!</h4>
+                <p>Generating secure entry pass QR Code...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOOKING SUCCESS CONFIRMATION MODAL ================= -->
+    <div id="booking-success-modal" class="payment-modal-overlay hide">
+        <div class="booking-confirm-card glass">
+            <div class="confirm-celebration">
+                <div class="celebration-badge">
+                    <i data-lucide="party-popper" class="celebrate-icon"></i>
+                </div>
+                <h3>Reservation Confirmed!</h3>
+                <p>Your parking space has been successfully blocked and secured.</p>
+            </div>
+            
+            <div class="confirm-receipt-body">
+                <!-- Boarding Ticket Style Pass -->
+                <div class="receipt-ticket">
+                    <div class="receipt-ticket-header">
+                        <div>
+                            <span class="ticket-tag">ENTRY PASS</span>
+                            <h4 id="confirm-ticket-id">BK-123456</h4>
+                        </div>
+                        <span class="receipt-vehicle-type" id="confirm-vehicle-type">CAR</span>
+                    </div>
+                    
+                    <div class="receipt-ticket-grid">
+                        <div class="receipt-grid-item">
+                            <span>Vehicle Plate</span>
+                            <strong id="confirm-vehicle-no">MH 12 AB 1234</strong>
+                        </div>
+                        <div class="receipt-grid-item">
+                            <span>Slot ID</span>
+                            <strong id="confirm-slot-id" style="color:var(--primary-hover);">A-5</strong>
+                        </div>
+                        <div class="receipt-grid-item">
+                            <span>Check-In</span>
+                            <strong id="confirm-checkin-date">30 June 2026</strong>
+                            <strong id="confirm-checkin-time" style="font-size:0.72rem; color:var(--color-text-muted); font-weight:normal;">09:30 PM</strong>
+                        </div>
+                        <div class="receipt-grid-item">
+                            <span>Check-Out</span>
+                            <strong id="confirm-checkout-date">30 June 2026</strong>
+                            <strong id="confirm-checkout-time" style="font-size:0.72rem; color:var(--color-text-muted); font-weight:normal;">10:30 PM</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="receipt-qr-section">
+                        <img id="confirm-qr-image" src="" alt="Pass QR Code">
+                        <span>Scan at Gate to Enter/Exit</span>
+                    </div>
+                </div>
+
+                <div class="receipt-price-summary">
+                    <div class="receipt-price-row">
+                        <span>Paid Via:</span>
+                        <strong id="confirm-pay-method">UPI / QR Code</strong>
+                    </div>
+                    <div class="receipt-price-row">
+                        <span>Total Paid:</span>
+                        <strong id="confirm-total-paid" class="text-success">₹50.00</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="confirm-modal-footer">
+                <button class="btn btn-primary" onclick="closeConfirmModalAndGoToPasses()">
+                    <i data-lucide="qr-code"></i> View My Passes
+                </button>
+                <button class="btn btn-secondary" onclick="printConfirmationTicket()">
+                    <i data-lucide="printer"></i> Print Pass
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div id="toast" class="toast-message">Notification details...</div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
